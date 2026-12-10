@@ -163,7 +163,7 @@ This threat model is also more likely to be applicable in regions where the use 
 
 # Security Considerations
 
-This section discusses security considerations for implementation of the DULT protocol. This includes a discussion of guiding principles, a taxonomy that describes possible real-life scenarios involving Unwanted Tracking, and a threat matrix and list of possible attacks against the DULT protocol. Incorporation of this threat analysis into the DULT Protocol does not introduce any security risks not already inherent in the underlying DULT protocol.
+This section discusses security considerations for implementation of the DULT protocol. This includes a discussion of guiding principles, a taxonomy that describes possible real-life scenarios involving Unwanted Tracking, and a threat matrix and list of possible attacks against the DULT protocol. Documentation of this threat analysis into the DULT Protocol does not introduce any security risks not already inherent in the underlying DULT protocol.
 
 ## Guiding Principles
 
