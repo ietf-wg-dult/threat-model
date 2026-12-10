@@ -5,10 +5,10 @@
 Detecting Unwanted Location Trackers                           M. Delano
 Internet-Draft                                        Swarthmore College
 Intended status: Informational                                 J. Lowell
-Expires: 6 May 2027            National Network to End Domestic Violence
+Expires: 13 June 2027          National Network to End Domestic Violence
                                                                S. Prabhu
                                                                    Nokia
-                                                         2 November 2026
+                                                        10 December 2026
 
 
                            DULT Threat Model
@@ -67,7 +67,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 May 2027.
+   This Internet-Draft will expire on 13 June 2027.
 
 Copyright Notice
 
@@ -91,42 +91,37 @@ Table of Contents
      2.1.  Conventions
      2.2.  Definitions
    3.  Security Considerations
-     3.1.  Security Considerations Unique To Unwanted Location
-           Tracking
-     3.2.  Balancing Privacy and Security
-       3.2.1.  Security against Unwanted Tracking for potential
-               Targets
-       3.2.2.  Privacy for potential Targets against the use of
-               security measures for further surveillance
-       3.2.3.  Privacy for unassociated Tag Owners
-     3.3.  Taxonomy of Unwanted Tracking
-       3.3.1.  Example scenarios with analyses
-       3.3.2.  Bluetooth vs. other technologies
-     3.4.  Possible Attacks on the DULT Protocol
-       3.4.1.  Threat Prioritization Framework for DULT Threat Model
-       3.4.2.  Threat Matrix
-       3.4.3.  Threat: Deploying Multiple Tags (Finding)
-       3.4.4.  Threat: Remote Advertisement Monitoring (Accessory,
+     3.1.  Guiding Principles
+       3.1.1.  Balancing Privacy and Security
+       3.1.2.  Designing with Interpersonal Control In Mind
+     3.2.  Taxonomy of Unwanted Tracking
+       3.2.1.  Example scenarios with analyses
+       3.2.2.  Bluetooth vs. other technologies
+     3.3.  Possible Attacks on the DULT Protocol
+       3.3.1.  Threat Prioritization Framework for DULT Threat Model
+       3.3.2.  Threat Matrix
+       3.3.3.  Threat: Deploying Multiple Tags (Finding)
+       3.3.4.  Threat: Remote Advertisement Monitoring (Accessory,
                Network)
-       3.4.5.  Threat: Physically Modifying Tags (Accessory)
-       3.4.6.  Threat: Accessory Firmware Modifications (Accessory)
-       3.4.7.  Threat: Attacker Accessory Disablement (Accessory,
+       3.3.5.  Threat: Physically Modifying Tags (Accessory)
+       3.3.6.  Threat: Accessory Firmware Modifications (Accessory)
+       3.3.7.  Threat: Attacker Accessory Disablement (Accessory,
                Finding)
-       3.4.8.  Threat: Tracking Using Target's Own Tag (Network)
-       3.4.9.  Threat: Disabling Target Tag Detection (Network)
-       3.4.10. Threat: Disabling Target Tag (Accessory, Network)
-       3.4.11. Threat: Impersonation Attack (Tag; Accessory, Finding,
+       3.3.8.  Threat: Tracking Using Target's Own Tag (Network)
+       3.3.9.  Threat: Disabling Target Tag Detection (Network)
+       3.3.10. Threat: Disabling Target Tag (Accessory, Network)
+       3.3.11. Threat: Impersonation Attack (Tag; Accessory, Finding,
                Network)
-       3.4.12. Threat: Impersonation Attack (Device)
-       3.4.13. Threat: Replay Attack (Accessory, Network)
-       3.4.14. Threat: Heterogeneous Tag Networks (Accessory, Finding,
+       3.3.12. Threat: Impersonation Attack (Device)
+       3.3.13. Threat: Replay Attack (Accessory, Network)
+       3.3.14. Threat: Heterogeneous Tag Networks (Accessory, Finding,
                Network)
-       3.4.15. Threat: Deploying GPS Tracker (Accessory)
-     3.5.  Scope and Priorities for the DULT WG
-       3.5.1.  Technologies
-       3.5.2.  Attacker Profiles
-       3.5.3.  Target Profiles
-       3.5.4.  Priorities
+       3.3.15. Threat: Deploying GPS Tracker (Accessory)
+     3.4.  Scope and Priorities for the DULT WG
+       3.4.1.  Technologies
+       3.4.2.  Attacker Profiles
+       3.4.3.  Target Profiles
+       3.4.4.  Priorities
    4.  Design Considerations
      4.1.  Limitations of existing approaches to detecting and
            preventing Unwanted Tracking
@@ -236,7 +231,7 @@ Table of Contents
    use Location-tracking Accessories, Internet of Things (IoT) devices
    that are easily discoverable, connected cars, or user accounts for
    cloud services or social media.  A notable exception to this is GPS
-   trackers; see Section 3.3.2 for relevant information and
+   trackers; see Section 3.2.2 for relevant information and
    recommendations.
 
    This threat model is also more likely to be applicable in regions
@@ -388,30 +383,21 @@ Table of Contents
 
 3.  Security Considerations
 
-   Incorporation of this threat analysis into the DULT Protocol does not
-   introduce any security risks not already inherent in the underlying
-   Location-tracking Tag protocols.
+   This section discusses security considerations for implementation of
+   the DULT protocol.  This includes a discussion of guiding principles,
+   a taxonomy that describes possible real-life scenarios involving
+   Unwanted Tracking, and a threat matrix and list of possible attacks
+   against the DULT protocol.  Documentation of this threat analysis
+   does not introduce any security risks not already inherent in the
+   underlying DULT protocol.
 
-3.1.  Security Considerations Unique To Unwanted Location Tracking
+3.1.  Guiding Principles
 
-   In a situation involving interpersonal control, an Attacker may be
-   more likely to have access to a Target's Device or passwords.  The
-   Attacker could have physical access to a mobile Device on which a
-   tracking account app is installed, remote access through a web
-   portal, or both.  The risk of an Attacker accessing a Target's
-   tracking account remotely can be mitigated, though not eliminated,
-   through support for different forms of multi-factor authentication
-   (including hardware keys, e.g. Yubikeys, as well as more traditional
-   methods).  While this can also be used to mitigate the risk posed by
-   physical access, taking overt security measures while frequently in
-   physical proximity to the Attacker may lead to the Attacker
-   escalating their tactics of interpersonal control.  Risk assessments
-   and the weighing of tradeoffs in such situations are often highly
-   individualized.  The ability of a user to access a tracking account
-   over a web portal illustrates the need to consider web app security
-   as part of support for detecting Unwanted Tracking.
+   There are two main principles that the DULT protocol must consider:
+   balancing privacy and security, and designing with interpersonal
+   control in mind.
 
-3.2.  Balancing Privacy and Security
+3.1.1.  Balancing Privacy and Security
 
    In order to avoid pitting the privacy of Tag Owners not engaged in
    Unwanted Tracking against the security/safety of Targets, the DULT
@@ -427,7 +413,7 @@ Table of Contents
    may preserve the privacy of Tag Owners without reducing the efficacy
    of detecting Unwanted Tracking.
 
-3.2.1.  Security against Unwanted Tracking for potential Targets
+3.1.1.1.  Security against Unwanted Tracking for potential Targets
 
    The DULT Protocol must make it possible for potential Targets to
    discover Unwanted Tracking across Accessory hardware and Platforms
@@ -440,8 +426,8 @@ Table of Contents
    obfuscation, such as showing a partially redacted email address or
    phone number (see Section 4.2.1.1).
 
-3.2.2.  Privacy for potential Targets against the use of security
-        measures for further surveillance
+3.1.1.2.  Privacy for potential Targets against the use of security
+          measures for further surveillance
 
    The DULT Protocol must consider the threat vector of an Attacker with
    access to a Target's Tag-associated account.  In one study of how
@@ -456,7 +442,7 @@ Table of Contents
    minimize information that can be accessed from a web interface
    associated with a user's Tag-linked account.
 
-3.2.3.  Privacy for unassociated Tag Owners
+3.1.1.3.  Privacy for unassociated Tag Owners
 
    Any unassociated Tag Owner, whether an abuse/stalking survivor or
    not, could potentially be the Target of an attack leveraging the
@@ -483,7 +469,28 @@ Table of Contents
    different times or simultaneously.  The DULT Protocol should account
    for this scenario.
 
-3.3.  Taxonomy of Unwanted Tracking
+3.1.2.  Designing with Interpersonal Control In Mind
+
+   The DULT protocol should design with interpersonal control in mind,
+   as Attackers in scenarios involving interpersonal control may have
+   increased physical or remote access to Targets and their Accessories,
+   Devices, and Crowdsourced Network accounts.  For example, an Attacker
+   could have physical access to a mobile Device on which a tracking
+   account app is installed, remote access through a web portal, or
+   both.  The risk of an Attacker accessing a Target's tracking account
+   remotely can be mitigated, though not eliminated, through support for
+   different forms of multi-factor authentication (including hardware
+   keys, e.g. Yubikeys, as well as more traditional methods).  While
+   this can be used to mitigate the risk posed by physical access,
+   taking overt security measures while frequently in physical proximity
+   to an Attacker may lead to the Attacker escalating their tactics of
+   interpersonal control.  Risk assessments and the weighing of
+   tradeoffs in such situations are often highly individualized.
+   Designing with interpersonal control in mind could look like
+   including activities logs (see Section 4.2.1.4) and following best
+   practices for securing web applications.
+
+3.2.  Taxonomy of Unwanted Tracking
 
    To create a taxonomy of threat actors, we can borrow from Dev et
    al.’s Models of Applied Privacy (MAP) framework
@@ -578,7 +585,7 @@ Table of Contents
    It is also appropriate to define who is using the Location-tracking
    Tags and incorporate this into a model.  This is because if protocols
    overly deprioritize the privacy of tracking Tags’ users, an Attacker
-   could use a Target’s own Tag to track them (see Section 3.2).
+   could use a Target’s own Tag to track them (see Section 3.1.1).
 
    *  Tracking Tag usage
 
@@ -623,7 +630,7 @@ Table of Contents
          precise location, monitoring a child's routine, monitoring car
          usage).
 
-3.3.1.  Example scenarios with analyses
+3.2.1.  Example scenarios with analyses
 
    The following scenarios are composite cases based upon reports from
    the field.  They are intended to illustrate different angles of the
@@ -645,9 +652,9 @@ Table of Contents
    Target persona could be combined with both non-expert and expert
    Attacker personas.
 
-3.3.1.1.  Scenario 1
+3.2.1.1.  Scenario 1
 
-3.3.1.1.1.  Narrative
+3.2.1.1.1.  Narrative
 
    Mango and Avocado have two young children.  Mango, Avocado, and the
    children all use smartphones, but have no specialized technical
@@ -662,7 +669,7 @@ Table of Contents
    later, Avocado shows up at Mango’s door, pounding on the door and
    shouting.
 
-3.3.1.1.2.  Analysis
+3.2.1.1.2.  Analysis
 
    In this case, the Attacker has planted a Tag on a child.  Co-
    parenting after separation is common in cases of intimate partner
@@ -707,9 +714,9 @@ Table of Contents
 
                                   Table 3
 
-3.3.1.2.  Scenario 2
+3.2.1.2.  Scenario 2
 
-3.3.1.2.1.  Narrative
+3.2.1.2.1.  Narrative
 
    Strawberry and Elderberry live together.  Neither has any specialized
    technological knowledge.  Strawberry has noticed that Elderberry has
@@ -724,7 +731,7 @@ Table of Contents
    “family” money, so they cannot take the car to the mechanic without
    Elderberry knowing.
 
-3.3.1.2.2.  Analysis
+3.2.1.2.2.  Analysis
 
    Here, the Attacker and the Target are still cohabiting, and the
    Attacker is monitoring the Target’s independent activities.  This
@@ -779,9 +786,9 @@ Table of Contents
 
                                   Table 6
 
-3.3.1.3.  Scenario 3
+3.2.1.3.  Scenario 3
 
-3.3.1.3.1.  Narrative
+3.2.1.3.1.  Narrative
 
    Lime and Lemon have been dating for two years.  Lemon works for a
    tech company and often emphasizes how much more they know about
@@ -800,7 +807,7 @@ Table of Contents
    make sure that Lemon did not follow them, but when Lemon got home
    from work they knew where Lime had been.
 
-3.3.1.3.2.  Analysis
+3.2.1.3.2.  Analysis
 
    This is a case involving a high-skill Attacker, with a large skill
    difference between Attacker and Target.  This situation often arises
@@ -851,9 +858,9 @@ Table of Contents
 
                                  Table 9
 
-3.3.1.4.  Scenario 4
+3.2.1.4.  Scenario 4
 
-3.3.1.4.1.  Narrative
+3.2.1.4.1.  Narrative
 
    Banana is a social media influencer.  Fig is one of Banana's
    followers, and has become increasingly obsessed with Banana.  Banana
@@ -867,7 +874,7 @@ Table of Contents
    Fig makes a plan to travel to Banana's home and approach them in
    person.
 
-3.3.1.4.2.  Analysis
+3.2.1.4.2.  Analysis
 
    This scenario differs from the previous ones in three major ways.
    First, it requires no physical proximity between the Attacker and the
@@ -915,9 +922,9 @@ Table of Contents
 
                                  Table 12
 
-3.3.1.5.  Scenario 5
+3.2.1.5.  Scenario 5
 
-3.3.1.5.1.  Narrative
+3.2.1.5.1.  Narrative
 
    Orange and Grapefruit are university students in computer science.
    They attend multiple classes together, and are acquainted but do not
@@ -933,7 +940,7 @@ Table of Contents
    backup phone and plans to associate multiple Tags with it, in order
    to place them on other possessions of Orange's.
 
-3.3.1.5.2.  Analysis
+3.2.1.5.2.  Analysis
 
    In this scenario involving two technical students, the Attacker, like
    over 40% of stalkers (SPARC - Stalking Infographic, 2022)
@@ -979,7 +986,7 @@ Table of Contents
 
                                   Table 15
 
-3.3.2.  Bluetooth vs. other technologies
+3.2.2.  Bluetooth vs. other technologies
 
    The above taxonomy and threat analysis focus on Location-tracking
    Tags.  They are protocol-independent; if a Tag were designed for use
@@ -996,7 +1003,7 @@ Table of Contents
    add Bluetooth crowdsourced functionality so that DULT Protocols can
    be supported by GPS trackers.
 
-3.4.  Possible Attacks on the DULT Protocol
+3.3.  Possible Attacks on the DULT Protocol
 
    There are several different ways an Attacker could attempt to
    circumvent the DULT Protocol in order to track a Target without their
@@ -1007,7 +1014,7 @@ Table of Contents
    This section includes a threat prioritization framework that assesses
    the risk of these attacks and how these risks may be mitigated.
 
-3.4.1.  Threat Prioritization Framework for DULT Threat Model
+3.3.1.  Threat Prioritization Framework for DULT Threat Model
 
    Threats in the DULT ecosystem vary in severity, feasibility, and
    likelihood, affecting users in different ways.  Some threats enable
@@ -1022,10 +1029,10 @@ Table of Contents
    mitigations.  While each attack included in this section only
    includes one value for potential impact, likelihood and risk level,
    in practice these values could differ depending on considerations
-   discussed in Section 3.3 such as the proximity of the Attacker to the
+   discussed in Section 3.2 such as the proximity of the Attacker to the
    Target.
 
-3.4.2.  Threat Matrix
+3.3.2.  Threat Matrix
 
    To systematically assess the risks associated with different threats,
    we introduce the following threat matrix.  This categorization
@@ -1152,7 +1159,7 @@ Table of Contents
 
                                   Table 16
 
-3.4.3.  Threat: Deploying Multiple Tags (Finding)
+3.3.3.  Threat: Deploying Multiple Tags (Finding)
 
    When an Attacker deploys Location-tracking Tags to follow a Target,
    they may deploy more than one Tag. For example, if planting a
@@ -1179,10 +1186,10 @@ Table of Contents
    countermeasures.  The impact of multiple Tags can be fully mitigated
    by scanning for multiple Tags, though a sophisticated Attacker might
    deploy other techniques such as modifying Tag firmware
-   (Section 3.4.6) or periodically disabling a Tag (Section 3.4.7) to
+   (Section 3.3.6) or periodically disabling a Tag (Section 3.3.7) to
    evade detection.
 
-3.4.4.  Threat: Remote Advertisement Monitoring (Accessory, Network)
+3.3.4.  Threat: Remote Advertisement Monitoring (Accessory, Network)
 
    Any Device with Bluetooth scanning capabilities in proximity to a
    Location-tracking Tag can receive Bluetooth advertisement packets.
@@ -1209,7 +1216,7 @@ Table of Contents
    solution that employs secret sharing and error correction coding that
    would reduce this to 60 seconds.  However, work must investigate how
    robust this scheme is to the presence of multiple Tags (see
-   Section 3.4.3).
+   Section 3.3.3).
 
    While rotating identifiers provides partial mitigation, Attackers can
    still use advanced correlation techniques, such as signal
@@ -1226,7 +1233,7 @@ Table of Contents
    that BLE Accessories using rotating identifiers can be deanonymized
    through RSSI-based correlation techniques.
 
-3.4.5.  Threat: Physically Modifying Tags (Accessory)
+3.3.5.  Threat: Physically Modifying Tags (Accessory)
 
    An Attacker might physically modify a Tag in ways that make it non-
    conformant with the DULT Protocol.  Physical modifications may
@@ -1240,7 +1247,7 @@ Table of Contents
    as monitoring the impedance of the speaker, but these mitigations are
    limited as Attackers have physical access to the Tags.
 
-3.4.6.  Threat: Accessory Firmware Modifications (Accessory)
+3.3.6.  Threat: Accessory Firmware Modifications (Accessory)
 
    The DULT Protocol (see [I-D.draft-ietf-dult-accessory-protocol]) will
    specify that Accessory firmware images MUST be authenticated, and
@@ -1263,7 +1270,7 @@ Table of Contents
    high.  Partial mitigation of this attack is possible by requiring
    Accessories to verify the integrity and origin of firmware.
 
-3.4.7.  Threat: Attacker Accessory Disablement (Accessory, Finding)
+3.3.7.  Threat: Attacker Accessory Disablement (Accessory, Finding)
 
    An Attacker might intentionally disable their Location-tracking Tag
    to make it harder for a Victim to detect and/or locate the Tag. This
@@ -1279,7 +1286,7 @@ Table of Contents
    mitigated by minimizing the time needed to detect Unwanted Tracking
    and maintaining the same identifier on reset.
 
-3.4.8.  Threat: Tracking Using Target's Own Tag (Network)
+3.3.8.  Threat: Tracking Using Target's Own Tag (Network)
 
    Attackers with access to a Target’s account, either through password
    reuse, phishing, social engineering, or credential theft, can exploit
@@ -1290,7 +1297,7 @@ Table of Contents
    Target is effectively tracked by their own Tag without any warning.
 
    This threat differs from impersonation or replay attacks (see
-   Section 3.4.11 and Section 3.4.13) because it does not rely on
+   Section 3.3.11 and Section 3.3.13) because it does not rely on
    breaking cryptographic protections or evading detection algorithms.
    Instead, it leverages the legitimate trust relationship encoded in
    the protocol.  The impact of this attack is high, as it results in
@@ -1307,7 +1314,7 @@ Table of Contents
    these features depend on Platform implementation and may not be
    uniformly enforced.
 
-3.4.9.  Threat: Disabling Target Tag Detection (Network)
+3.3.9.  Threat: Disabling Target Tag Detection (Network)
 
    An Attacker might intentionally disable background Unwanted Tracking
    detection on a Target's Device.
@@ -1321,7 +1328,7 @@ Table of Contents
    tracking using other means e.g. sounds or haptics on Location-
    tracking Tags.
 
-3.4.10.  Threat: Disabling Target Tag (Accessory, Network)
+3.3.10.  Threat: Disabling Target Tag (Accessory, Network)
 
    An Attacker might intentionally disable a Target's Tag as a form of
    harassment.  This could be done with physical access to the Tag,
@@ -1337,7 +1344,7 @@ Table of Contents
    that a change has been made on their account, similar to suspicious
    login notifications.
 
-3.4.11.  Threat: Impersonation Attack (Tag; Accessory, Finding, Network)
+3.3.11.  Threat: Impersonation Attack (Tag; Accessory, Finding, Network)
 
    Attackers might be able to impersonate legitimate tracking
    Accessories, enabling tracking without complying with the DULT
@@ -1381,13 +1388,13 @@ Table of Contents
    impersonation attacks by restricting low-level BLE broadcasting
    unless elevated privileges are granted.
 
-3.4.12.  Threat: Impersonation Attack (Device)
+3.3.12.  Threat: Impersonation Attack (Device)
 
    In addition to impersonating a Tag, an Attacker could also
    impersonate a Device.  This affords attacks against both Accessories
    and against the Crowdsourced Network.
 
-3.4.12.1.  Threat: Attacks on Accessories (Accessory, Network)
+3.3.12.1.  Threat: Attacks on Accessories (Accessory, Network)
 
    Any Bluetooth transmitter can theoretically send arbitrary commands
    to Accessories.  Accessory firmware therefore must attempt to verify
@@ -1413,7 +1420,7 @@ Table of Contents
    Mitigation is partial; while Devices cannot be prevented from
    transmitting packets, certain rules can be enforced by Accessories.
 
-3.4.12.2.  Threat: Attacks on Crowdsourced Network (Network)
+3.3.12.2.  Threat: Attacks on Crowdsourced Network (Network)
 
    An impersonated Device could send false location reports to the
    Crowdsourced Network, or selectively not report to the Crowdsourced
@@ -1431,10 +1438,10 @@ Table of Contents
    Crowdsourced Network and only trusting reports when they can be
    verified by multiple Devices.
 
-3.4.13.  Threat: Replay Attack (Accessory, Network)
+3.3.13.  Threat: Replay Attack (Accessory, Network)
 
    In addition to impersonating legitimate Accessories (see
-   Section 3.4.11), Attackers can record and replay Bluetooth
+   Section 3.3.11), Attackers can record and replay Bluetooth
    advertisements from a legitimate Accessory.  For example, an Attacker
    could capture an Accessory's broadcast and retransmit it elsewhere,
    creating confusion about its actual location.  This could be used to
@@ -1451,7 +1458,7 @@ Table of Contents
    Accessories and Devices.  Partial mitigation may be possible by
    authenticating messages from Accessories in a time varying manner.
 
-3.4.14.  Threat: Heterogeneous Tag Networks (Accessory, Finding,
+3.3.14.  Threat: Heterogeneous Tag Networks (Accessory, Finding,
          Network)
 
    Attackers may use Tags incompatible with a Target's Unwanted Tracking
@@ -1471,7 +1478,7 @@ Table of Contents
    the DULT Protocol and ensuring that the DULT Protocol is sufficiently
    clear to minimize gaps in vendor-specific tracking protections.
 
-3.4.15.  Threat: Deploying GPS Tracker (Accessory)
+3.3.15.  Threat: Deploying GPS Tracker (Accessory)
 
    When an Attacker deploys a GPS tracker to stalk a Target, they have
    access to greater location precision, real-time tracking, and even
@@ -1492,9 +1499,9 @@ Table of Contents
    manufacturers is of course optional, so this is considered a partial
    mitigation.
 
-3.5.  Scope and Priorities for the DULT WG
+3.4.  Scope and Priorities for the DULT WG
 
-3.5.1.  Technologies
+3.4.1.  Technologies
 
    The scope of this threat analysis includes any Accessory that is
    small and not Easily Discoverable and able to transmit its location
@@ -1502,9 +1509,9 @@ Table of Contents
    Discoverable Accessories/Devices such as laptops with location-
    tracking integrations may also choose to implement the protocol.
 
-3.5.2.  Attacker Profiles
+3.4.2.  Attacker Profiles
 
-   An Attacker who deploys any of the attacks described in Section 3.4.1
+   An Attacker who deploys any of the attacks described in Section 3.3.1
    is considered in scope.  This includes: Attackers who track Victims
    using a Location-tracking Tag and applications readily available for
    end-users (e.g. native tracking application), Attackers who
@@ -1513,7 +1520,7 @@ Table of Contents
    tracking Tag or create custom Tags that successfully connect to
    Devices and therefore the Crowdsourced Network.
 
-3.5.3.  Target Profiles
+3.4.3.  Target Profiles
 
    All Targets profiles are in scope regardless of their expertise,
    access to resources, or access to technological safeguards.  For
@@ -1521,27 +1528,27 @@ Table of Contents
    smartphone, and scenarios in which Targets cannot install separate
    software.
 
-3.5.4.  Priorities
+3.4.4.  Priorities
 
    The technical documents of the DULT WG should consider all of the
-   scenarios discussed in Section 3.3.1.  When it comes to attacks,
+   scenarios discussed in Section 3.2.1.  When it comes to attacks,
    while all attacks on the DULT protocol are considered to be in scope,
    the following attacks are the highest risk and therefore considered
    the highest priority for the DULT WG to address:
 
-   *  Deploying Multiple Tags (Section 3.4.3)
+   *  Deploying Multiple Tags (Section 3.3.3)
 
-   *  Accessory Firmware Modifications (Section 3.4.6)
+   *  Accessory Firmware Modifications (Section 3.3.6)
 
-   *  Tracking Using Target's Own Tag (Section 3.4.8)
+   *  Tracking Using Target's Own Tag (Section 3.3.8)
 
-   *  Impersonation Attack (Tag) (Section 3.4.11)
+   *  Impersonation Attack (Tag) (Section 3.3.11)
 
-   *  Impersonation Attack (Device/Tag) (Section 3.4.12.1)
+   *  Impersonation Attack (Device/Tag) (Section 3.3.12.1)
 
-   *  Deploying GPS Tracker (Section 3.4.15)
+   *  Deploying GPS Tracker (Section 3.3.15)
 
-   See Section 3.4.2 for a full list of attacks.
+   See Section 3.3.2 for a full list of attacks.
 
 4.  Design Considerations
 
@@ -1555,11 +1562,11 @@ Table of Contents
 
    *  Account for scenarios in which the Attacker has high expertise,
       proximity, and/or access to resources within the scope defined in
-      Section 3.5
+      Section 3.4
 
    *  Account for scenarios in which the Target has low expertise,
       access to resources, and/or access to technological safeguards
-      within the scope defined in Section 3.5
+      within the scope defined in Section 3.4
 
    *  Avoid privacy compromises for Tag Owner(s) when protecting against
       Unwanted Tracking.  The privacy of Tag Owner(s) and the security
@@ -1747,7 +1754,7 @@ Table of Contents
    and/or disable the Tag (see Section 4.2.2 and Section 4.2.3).
    Additional information about when that Tag has been previously
    encountered within a designated time window (e.g. the last 12 hours)
-   should also be included if available (see Section 3.2).  Allowing
+   should also be included if available (see Section 3.1.1).  Allowing
    users to "snooze" or ignore Tags known to be safe (e.g. Tags from a
    family member) could also be implemented.  Tracking Tags that are
    near their Owners should not be shared to avoid abuse of the manual
