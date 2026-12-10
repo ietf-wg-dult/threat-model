@@ -93,7 +93,7 @@ Table of Contents
    3.  Security Considerations
      3.1.  Guiding Principles
        3.1.1.  Balancing Privacy and Security
-       3.1.2.  Design with Interpersonal Control In Mind
+       3.1.2.  Designing with Interpersonal Control In Mind
      3.2.  Taxonomy of Unwanted Tracking
        3.2.1.  Example scenarios with analyses
        3.2.2.  Bluetooth vs. other technologies
@@ -469,7 +469,7 @@ Table of Contents
    different times or simultaneously.  The DULT Protocol should account
    for this scenario.
 
-3.1.2.  Design with Interpersonal Control In Mind
+3.1.2.  Designing with Interpersonal Control In Mind
 
    The DULT protocol should design with interpersonal control in mind,
    as Attackers in scenarios involving interpersonal control may have
