@@ -187,7 +187,7 @@ Any unassociated Tag Owner, whether an abuse/stalking survivor or not, could pot
 
 The same person may be a Target of both Unwanted Tracking via an Attacker's Tag, and surveillance via their own Tag, either at different times or simultaneously. The DULT Protocol should account for this scenario.
 
-### Design with Interpersonal Control In Mind
+### Designing with Interpersonal Control In Mind
 
 The DULT protocol should design with interpersonal control in mind, as Attackers in scenarios involving interpersonal control may have increased physical or remote access to Targets and their Accessories, Devices, and Crowdsourced Network accounts. For example, an Attacker could have physical access to a mobile Device on which a tracking account app is installed, remote access through a web portal, or both. The risk of an Attacker accessing a Target's tracking account remotely can be mitigated, though not eliminated, through support for different forms of multi-factor authentication (including hardware keys, e.g. Yubikeys, as well as more traditional methods). While this can be used to mitigate the risk posed by physical access, taking overt security measures while frequently in physical proximity to an Attacker may lead to the Attacker escalating their tactics of interpersonal control. Risk assessments and the weighing of tradeoffs in such situations are often highly individualized. Designing with interpersonal control in mind could look like including activities logs (see {{activities-logs}}) and following best practices for securing web applications.
 
